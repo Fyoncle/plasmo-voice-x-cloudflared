@@ -1,0 +1,37 @@
+{
+    "schemaVersion": 1,
+    "id": "cloudflared_pv_compat",
+    "version": "${version}",
+    "name": "cloudflared_pv_compat",
+    "description": "This mod adds compatibility between Cloudflared and Plasmo Voice.",
+    "authors": [
+        "Fyoncle"
+    ],
+    "contact": {
+        "homepage": "https://fabricmc.net/",
+        "sources": "https://github.com/FabricMC/fabric-example-mod"
+    },
+    "license": "LGPL-3.0-only",
+    "icon": "assets/cloudflared_pv_compat/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "net.fyoncle.cloudflared_pv_compat.Cloudflared_pv_compat",
+            "net.fyoncle.cloudflared_pv_compat.PvBridgeMod"
+        ],
+        "client": [
+            "net.fyoncle.cloudflared_pv_compat.PvBridgeClient"
+        ]
+    },
+    "mixins": [
+        "cloudflared_pv_compat.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~1.21.1",
+        "java": ">=21",
+        "fabric-api": "*",
+        "plasmovoice": "*",
+        "cloudflared": "*"
+    }
+}
