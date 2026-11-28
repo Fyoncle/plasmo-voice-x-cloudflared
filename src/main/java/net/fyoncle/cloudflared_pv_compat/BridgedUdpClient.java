@@ -1,18 +1,20 @@
 package net.fyoncle.cloudflared_pv_compat;
 
-import net.fyoncle.cloudflared_pv_compat.relay.ClientRelay;
-import org.jetbrains.annotations.NotNull;
-import su.plo.voice.api.client.event.socket.UdpClientClosedEvent;
-import su.plo.voice.api.client.socket.UdpClient;
-import su.plo.voice.proto.packets.Packet;
-
 import java.net.InetSocketAddress;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.jetbrains.annotations.NotNull;
+
+import net.fyoncle.cloudflared_pv_compat.relay.ClientRelay;
+import su.plo.voice.api.client.event.socket.UdpClientClosedEvent;
+import su.plo.voice.api.client.socket.UdpClient;
+import su.plo.voice.proto.packets.Packet;
+
 /**
  * Decorator around Plasmo's default netty UdpClient. Everything is delegated;
- * only connect() changes: when bridging, Plasmo's client is pointed at a local loopback relay.
+ * only connect() changes: when bridging, Plasmo's client is pointed at a local
+ * loopback relay.
  */
 public final class BridgedUdpClient implements UdpClient {
     private final UdpClient delegate;
@@ -37,15 +39,44 @@ public final class BridgedUdpClient implements UdpClient {
         }
     }
 
-    @Override public void close(@NotNull UdpClientClosedEvent.Reason reason) {
+    @Override
+    public void close(@NotNull UdpClientClosedEvent.Reason reason) {
         ClientBridge.close();
         delegate.close(reason);
     }
-    @Override public void sendPacket(Packet<?> packet) { delegate.sendPacket(packet); }
-    @Override public @NotNull UUID getSecret() { return delegate.getSecret(); }
-    @Override public Optional<InetSocketAddress> getRemoteAddress() { return delegate.getRemoteAddress(); }
-    @Override public boolean isClosed() { return delegate.isClosed(); }
-    @Override public boolean isConnected() { return delegate.isConnected(); }
-    @Override public boolean isTimedOut() { return delegate.isTimedOut(); }
-    @Override public long getKeepAlive() { return delegate.getKeepAlive(); }
+
+    @Override
+    public void sendPacket(Packet<?> packet) {
+        delegate.sendPacket(packet);
+    }
+
+    @Override
+    public @NotNull UUID getSecret() {
+        return delegate.getSecret();
+    }
+
+    @Override
+    public Optional<InetSocketAddress> getRemoteAddress() {
+        return delegate.getRemoteAddress();
+    }
+
+    @Override
+    public boolean isClosed() {
+        return delegate.isClosed();
+    }
+
+    @Override
+    public boolean isConnected() {
+        return delegate.isConnected();
+    }
+
+    @Override
+    public boolean isTimedOut() {
+        return delegate.isTimedOut();
+    }
+
+    @Override
+    public long getKeepAlive() {
+        return delegate.getKeepAlive();
+    }
 }

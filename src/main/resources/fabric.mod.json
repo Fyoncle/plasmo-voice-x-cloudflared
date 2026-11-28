@@ -16,7 +16,6 @@
     "environment": "*",
     "entrypoints": {
         "main": [
-            "net.fyoncle.cloudflared_pv_compat.Cloudflared_pv_compat",
             "net.fyoncle.cloudflared_pv_compat.PvBridgeMod"
         ],
         "client": [

@@ -1,11 +1,16 @@
 package net.fyoncle.cloudflared_pv_compat.relay;
 
 import java.io.IOException;
-import java.net.*;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.net.SocketAddress;
+import java.net.SocketException;
 import java.util.function.Consumer;
 
 /**
- * Client side. Plasmo's own UDP client is pointed at this loopback socket instead of the server.
+ * Client side. Plasmo's own UDP client is pointed at this loopback socket
+ * instead of the server.
  * Whatever Plasmo sends is handed to {@code toServer} (Minecraft connection);
  * whatever arrives from the server is sent back to Plasmo's socket.
  */
@@ -29,7 +34,8 @@ public final class ClientRelay implements AutoCloseable {
 
     public void fromServer(byte[] data) {
         SocketAddress peer = plasmoPeer;
-        if (peer == null || data.length == 0 || data.length > ServerRelay.MAX_DATAGRAM) return;
+        if (peer == null || data.length == 0 || data.length > ServerRelay.MAX_DATAGRAM)
+            return;
         try {
             socket.send(new DatagramPacket(data, data.length, peer));
         } catch (IOException ignored) {
@@ -48,7 +54,8 @@ public final class ClientRelay implements AutoCloseable {
                 System.arraycopy(buf, 0, copy, 0, copy.length);
                 toServer.accept(copy);
             } catch (IOException e) {
-                if (socket.isClosed()) return;
+                if (socket.isClosed())
+                    return;
             } catch (RuntimeException ignored) {
             }
         }

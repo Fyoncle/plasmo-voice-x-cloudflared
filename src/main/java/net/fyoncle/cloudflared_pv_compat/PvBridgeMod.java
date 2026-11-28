@@ -8,6 +8,9 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import su.plo.voice.api.addon.ServerAddonsLoader;
 
 public final class PvBridgeMod implements ModInitializer {
+
+    public static final String MOD_ID = "cloudflared_pv_compat";
+
     @Override
     public void onInitialize() {
         BridgeConfig.load();
