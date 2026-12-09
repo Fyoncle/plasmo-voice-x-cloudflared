@@ -8,8 +8,8 @@ import su.plo.voice.api.addon.ClientAddonsLoader;
 public final class PvBridgeClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        ClientPlayNetworking.registerGlobalReceiver(BridgePayload.ID,
-                (payload, ctx) -> ClientBridge.fromServer(payload.data()));
+        ClientPlayNetworking.registerGlobalReceiver(BridgeNet.ID,
+                (client, handler, buf, sender) -> ClientBridge.fromServer(buf.readByteArray()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientBridge.close());
 
         ClientAddonsLoader.INSTANCE.load(new ClientAddon());

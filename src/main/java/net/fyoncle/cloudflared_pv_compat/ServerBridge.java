@@ -53,7 +53,7 @@ public final class ServerBridge {
                     // look the player up again each time: the entity object changes on respawn
                     ServerPlayerEntity p = server.getPlayerManager().getPlayer(id);
                     if (p != null)
-                        ServerPlayNetworking.send(p, new BridgePayload(bytes));
+                        ServerPlayNetworking.send(p, BridgeNet.ID, BridgeNet.wrap(bytes));
                 });
             } catch (SocketException e) {
                 return null;

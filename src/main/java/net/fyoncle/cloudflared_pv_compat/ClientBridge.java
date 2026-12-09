@@ -15,7 +15,7 @@ public final class ClientBridge {
     static boolean shouldBridge(BridgeConfig.Mode mode) {
         if (mode == BridgeConfig.Mode.NEVER)
             return false;
-        if (!ClientPlayNetworking.canSend(BridgePayload.ID))
+        if (!ClientPlayNetworking.canSend(BridgeNet.ID))
             return false;
         if (mode == BridgeConfig.Mode.ALWAYS)
             return true;
@@ -26,8 +26,8 @@ public final class ClientBridge {
     static ClientRelay open() throws java.net.SocketException {
         close();
         ClientRelay r = new ClientRelay(bytes -> {
-            if (ClientPlayNetworking.canSend(BridgePayload.ID))
-                ClientPlayNetworking.send(new BridgePayload(bytes));
+            if (ClientPlayNetworking.canSend(BridgeNet.ID))
+                ClientPlayNetworking.send(BridgeNet.ID, BridgeNet.wrap(bytes));
         });
         active = r;
         return r;
